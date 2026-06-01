@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>East Africa Tax System | VAT | Income | Corporate | Logistics | Shipping | E-Commerce</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            min-height: 100vh;
+            transition: all 0.3s;
+        }
+
+        body.dark-mode {
+            background: #0a0a0a;
+        }
+
+        body.dark-mode .card {
+            background: #1e1e2e;
+            color: white;
+        }
+
+        body.dark-mode .stat-card {
+            background: #1e1e2e;
+            color: white;
+        }
+
+        body.dark-mode .nav-bar {
+            background: #1a1a2e;
+        }
+
+        body.dark-mode .nav-bar a {
+            color: white;
+        }
+
+        body.dark-mode .country-selector {
+            background: #1a1a2e;
+            color: white;
+        }
+
+        body.dark-mode .country-selector select {
+            background: #2a2a3e;
+            color: white;
+            border-color: #444;
+        }
+
+        body.dark-mode .result {
+            background: #2a2a3e;
+            color: white;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            background: white;
+            border: none;
+            border-radius: 50px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .nav-bar {
+            background: white;
+            padding: 0.8rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            flex-wrap: wrap;
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .nav-bar a {
+            color: #1e3c72;
+            text-decoration: none;
+            padding: 0.4rem 1rem;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .nav-bar a:hover, .nav-bar a.active {
+            background: #1e3c72;
+            color: white;
+        }
+
+        .country-selector {
+            background: white;
+            padding: 0.8rem;
+            margin: 1rem auto;
+            width: 90%;
+            max-width: 700px;
+            border-radius: 50px;
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .country-selector select {
+            padding: 0.4rem 0.8rem;
+            border-radius: 25px;
+            border: 1px solid #ddd;
+            font-size: 0.85rem;
+            min-width: 180px;
+        }
+
+        .admin-btn {
+            background: #D97706;
+            color: white;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .voice-btn {
+            background: #7C3AED;
+            color: white;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .admin-panel {
+            background: #1e293b;
+            color: white;
+            padding: 1rem;
+            margin: 1rem auto;
+            width: 90%;
+            max-width: 600px;
+            border-radius: 15px;
+            display: none;
+        }
+
+        .rate-row {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .rate-row input {
+            padding: 0.3rem;
+            border-radius: 6px;
+            border: none;
+            width: 80px;
+        }
+
+        .save-rates-btn {
+            background: #059669;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 0.8rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .stat-card h4 {
+            color: #666;
+            font-size: 0.7rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-card .stat-value {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #2a5298;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 0.8rem;
+            text-align: center;
+        }
+
+        .card-header h3 {
+            font-size: 1.1rem;
+        }
+
+        .card-body {
+            padding: 1.2rem;
+        }
+
+        .input-group {
+            margin-bottom: 0.8rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.2rem;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        button {
+            width: 100%;
+            padding: 0.6rem;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.01);
+        }
+
+        .result {
+            margin-top: 0.8rem;
+            padding: 0.8rem;
+            background: #e8f0fe;
+            border-radius: 8px;
+            display: none;
+            font-size: 0.8rem;
+            line-height: 1.4;
+        }
+
+        .creative-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .creative-card {
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+            color: white;
+        }
+
+        .countdown-card { background: linear-gradient(135deg, #DC2626, #991B1B); }
+        .tip-card { background: linear-gradient(135deg, #059669, #047857); }
+        .qr-card { background: linear-gradient(135deg, #7C3AED, #6D28D9); }
+
+        .creative-card input {
+            width: 100%;
+            padding: 0.4rem;
+            border-radius: 6px;
+            border: none;
+            margin-top: 0.5rem;
+        }
+
+        .creative-card button {
+            background: white;
+            color: inherit;
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+        }
+
+        .ai-section {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 1.2rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+        }
+
+        .ai-question {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .ai-question input {
+            flex: 1;
+            padding: 0.5rem;
+            border: none;
+            border-radius: 8px;
+            min-width: 180px;
+        }
+
+        .ai-question button {
+            width: auto;
+            background: white;
+            color: #1e3c72;
+            padding: 0.5rem 1rem;
+        }
+
+        .footer {
+            background: #1a1a2e;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            font-size: 0.7rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.3rem; }
+            .nav-bar a { padding: 0.3rem 0.6rem; font-size: 0.7rem; }
+            .country-selector { border-radius: 15px; }
+            .cards-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+
+    <div class="header">
+        <h1>🌍 East Africa Tax & Compliance System</h1>
+        <p>Kenya | Uganda | Tanzania | Rwanda | Burundi | South Sudan</p>
+    </div>
+
+    <div class="nav-bar">
+        <a class="active" onclick="showModule('vat')">📦 VAT</a>
+        <a onclick="showModule('income')">💰 Income Tax</a>
+        <a onclick="showModule('corporate')">🏢 Corporate</a>
+        <a onclick="showModule('logistics')">🚛 Logistics</a>
+        <a onclick="showModule('shipping')">🚢 Shipping</a>
+        <a onclick="showModule('ecommerce')">💻 E-Commerce</a>
+    </div>
+
+    <div class="country-selector">
+        <select id="countrySelect">
+            <option value="kenya">🇰🇪 Kenya - KRA (16% VAT, 30% Income)</option>
+            <option value="uganda">🇺🇬 Uganda - URA (18% VAT, 30% Income)</option>
+            <option value="tanzania">🇹🇿 Tanzania - TRA (18% VAT, 30% Income)</option>
+            <option value="rwanda">🇷🇼 Rwanda - RRA (18% VAT, 30% Income)</option>
+            <option value="burundi">🇧🇮 Burundi - OBU (18% VAT, 30% Income)</option>
+            <option value="southsudan">🇸🇸 South Sudan - NRA (18% VAT, 25% Income)</option>
+        </select>
+        <button class="admin-btn" onclick="toggleAdminPanel()">⚙️ Edit Rates</button>
+        <button class="voice-btn" onclick="startVoiceInput()">🎤 Voice</button>
+    </div>
+
+    <div id="adminPanel" class="admin-panel">
+        <h4>⚙️ Tax Rates Admin Panel</h4>
+        <p style="font-size:0.7rem; margin-bottom:0.5rem;">Change rates - they save to your browser</p>
+        <div id="rateEditor"></div>
+        <button class="save-rates-btn" onclick="saveAdminRates()">💾 Save All Rates</button>
+        <button onclick="resetRates()" style="background:#DC2626; margin-top:0.5rem;">↺ Reset to Default</button>
+        <div id="lastUpdated" style="font-size:0.6rem; margin-top:0.5rem;"></div>
+    </div>
+
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card"><h4>📅 Tax Year</h4><div class="stat-value">2026</div></div>
+            <div class="stat-card"><h4>📦 VAT Rate</h4><div class="stat-value" id="vatDisplay">16%</div></div>
+            <div class="stat-card"><h4>🏢 Corp Tax</h4><div class="stat-value" id="corpDisplay">30%</div></div>
+            <div class="stat-card"><h4>📊 Calculations</h4><div class="stat-value" id="calcCount">0</div></div>
+        </div>
+
+        <div class="cards-grid" id="modulesGrid"></div>
+
+        <div class="creative-row">
+            <div class="creative-card countdown-card">
+                <h3>⏰ Next Deadline</h3>
+                <div id="countdown" style="font-size: 2rem; font-weight: bold;"></div>
+                <p>Monthly returns due by 20th</p>
+            </div>
+            <div class="creative-card tip-card">
+                <h3>💡 Tax Tip</h3>
+                <p id="taxTip" style="font-size: 0.85rem;"></p>
+                <button onclick="nextTip()">Next Tip →</button>
+            </div>
+            <div class="creative-card qr-card">
+                <h3>📱 QR Payment</h3>
+                <div id="qrDisplay" style="font-size: 1.8rem;">📱💳</div>
+                <input type="number" id="qrAmount" placeholder="Enter amount">
+                <button onclick="generateQR()">Generate QR</button>
+            </div>
+        </div>
+
+        <div class="ai-section">
+            <h3>🤖 AI Tax Advisor</h3>
+            <p>Ask any tax question about East Africa</p>
+            <div class="ai-question">
+                <input type="text" id="aiQuestion" placeholder="e.g., How to save tax? VAT deadline?">
+                <button onclick="askAI()">Ask AI →</button>
+            </div>
+            <div id="aiAnswer" style="margin-top: 0.8rem; padding: 0.6rem; background: rgba(255,255,255,0.2); border-radius: 8px; display: none;"></div>
+        </div>
+
+        <div class="creative-row">
+            <div class="creative-card" style="background: #1e3c72; color:white;">
+                <h3>📄 Export Report</h3>
+                <button onclick="exportExcel()" style="background:white; color:#1e3c72;">📊 Excel</button>
+                <button onclick="window.print()" style="background:white; color:#1e3c72; margin-top:0.5rem;">🖨️ Print</button>
+            </div>
+            <div class="creative-card" style="background: #2a5298; color:white;">
+                <h3>💱 Currency Converter</h3>
+                <input type="number" id="convertAmount" placeholder="Amount">
+                <div style="display: flex; gap: 0.3rem; margin-top: 0.5rem;">
+                    <select id="fromCurrency" style="flex:1; padding:0.3rem; border-radius:6px;">
+                        <option value="KES">KES</option>
+                        <option value="UGX">UGX</option>
+                        <option value="TZS">TZS</option>
+                        <option value="USD">USD</option>
+                    </select>
+                    <span>→</span>
+                    <select id="toCurrency" style="flex:1; padding:0.3rem; border-radius:6px;">
+                        <option value="USD">USD</option>
+                        <option value="KES">KES</option>
+                        <option value="UGX">UGX</option>
+                        <option value="TZS">TZS</option>
+                    </select>
+                </div>
+                <button onclick="convertCurrency()">Convert →</button>
+                <div id="convertResult" style="margin-top:0.5rem; font-size:0.8rem;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>🇰🇪 🇺🇬 🇹🇿 🇷🇼 🇧🇮 🇸🇸 | East Africa Tax Automation System 2026</p>
+    </div>
+
+    <script>
+        // DEFAULT RATES
+        const DEFAULT_RATES = {
+            kenya: { vat: 0.16, vatDisplay: "16%", income: 0.30, incomeDisplay: "30%", corporate: 0.30, corporateDisplay: "30%", fuelTax: 11.36, fuelTaxDisplay: "Ksh 11.36/L", name: 'Kenya', currency: 'KES' },
+            uganda: { vat: 0.18, vatDisplay: "18%", income: 0.30, incomeDisplay: "30%", corporate: 0.30, corporateDisplay: "30%", fuelTax: 0.18, fuelTaxDisplay: "18%", name: 'Uganda', currency: 'UGX' },
+            tanzania: { vat: 0.18, vatDisplay: "18%", income: 0.30, incomeDisplay: "30%", corporate: 0.30, corporateDisplay: "30%", fuelTax: 0.18, fuelTaxDisplay: "18%", name: 'Tanzania', currency: 'TZS' },
+            rwanda: { vat: 0.18, vatDisplay: "18%", income: 0.30, incomeDisplay: "30%", corporate: 0.30, corporateDisplay: "30%", fuelTax: 0.18, fuelTaxDisplay: "18%", name: 'Rwanda', currency: 'RWF' },
+            burundi: { vat: 0.18, vatDisplay: "18%", income: 0.30, incomeDisplay: "30%", corporate: 0.30, corporateDisplay: "30%", fuelTax: 0.18, fuelTaxDisplay: "18%", name: 'Burundi', currency: 'BIF' },
+            southsudan: { vat: 0.18, vatDisplay: "18%", income: 0.25, incomeDisplay: "25%", corporate: 0.25, corporateDisplay: "25%", fuelTax: 0.18, fuelTaxDisplay: "18%", name: 'South Sudan', currency: 'SSP' }
+        };
+
+        let taxRates = {};
+        let calculationCount = 0;
+        let currentCountry = 'kenya';
+        let tipIndex = 0;
+
+        const taxTips = {
+            kenya: ["Claim insurance relief up to Ksh 60,000/year", "Pension contributions are tax deductible", "Register for VAT if turnover > Ksh 5M"],
+            uganda: ["URA e-filing is mandatory", "Register for VAT at UGX 150M turnover"],
+            tanzania: ["TRA requires electronic fiscal devices", "VAT refunds take 30 days"],
+            rwanda: ["RRA offers e-filing incentives", "Small businesses get tax holidays"],
+            burundi: ["OBU requires monthly declarations"],
+            southsudan: ["NRA offers first-year TOT discount"]
+        };
+
+        function loadRates() {
+            let saved = localStorage.getItem('eastAfricaTaxRates');
+            if(saved) { taxRates = JSON.parse(saved); }
+            else { taxRates = JSON.parse(JSON.stringify(DEFAULT_RATES)); }
+        }
+
+        function saveRatesToLocal() {
+            localStorage.setItem('eastAfricaTaxRates', JSON.stringify(taxRates));
+            document.getElementById('lastUpdated').innerHTML = `✅ Saved: ${new Date().toLocaleString()}`;
+        }
+
+        function updateDisplay() {
+            let r = taxRates[currentCountry];
+            document.getElementById('vatDisplay').innerHTML = r.vatDisplay;
+            document.getElementById('corpDisplay').innerHTML = r.corporateDisplay;
+        }
+
+        function renderAdminPanel() {
+            let editor = document.getElementById('rateEditor');
+            editor.innerHTML = '';
+            for(let c in taxRates) {
+                let r = taxRates[c];
+                editor.innerHTML += `
+                    <div style="margin-bottom:1rem; border-bottom:1px solid #444; padding-bottom:0.5rem;">
+                        <h5>${r.name}</h5>
+                        <div class="rate-row"><span>VAT:</span><input type="number" id="vat_${c}" value="${r.vat * 100}" step="0.5" style="width:70px">% <span>Display:</span><input type="text" id="vatDisp_${c}" value="${r.vatDisplay}" style="width:80px"></div>
+                        <div class="rate-row"><span>Income Tax:</span><input type="number" id="inc_${c}" value="${r.income * 100}" step="0.5" style="width:70px">% <span>Display:</span><input type="text" id="incDisp_${c}" value="${r.incomeDisplay}" style="width:80px"></div>
+                        <div class="rate-row"><span>Corporate:</span><input type="number" id="corp_${c}" value="${r.corporate * 100}" step="0.5" style="width:70px">% <span>Display:</span><input type="text" id="corpDisp_${c}" value="${r.corporateDisplay}" style="width:80px"></div>
+                    </div>
+                `;
+            }
+        }
+
+        function saveAdminRates() {
+            for(let c in taxRates) {
+                let vatNum = parseFloat(document.getElementById(`vat_${c}`)?.value) / 100;
+                let vatDisp = document.getElementById(`vatDisp_${c}`)?.value;
+                let incNum = parseFloat(document.getElementById(`inc_${c}`)?.value) / 100;
+                let incDisp = document.getElementById(`incDisp_${c}`)?.value;
+                let corpNum = parseFloat(document.getElementById(`corp_${c}`)?.value) / 100;
+                let corpDisp = document.getElementById(`corpDisp_${c}`)?.value;
+                if(vatNum) taxRates[c].vat = vatNum;
+                if(vatDisp) taxRates[c].vatDisplay = vatDisp;
+                if(incNum) taxRates[c].income = incNum;
+                if(incDisp) taxRates[c].incomeDisplay = incDisp;
+                if(corpNum) taxRates[c].corporate = corpNum;
+                if(corpDisp) taxRates[c].corporateDisplay = corpDisp;
+            }
+            saveRatesToLocal();
+            updateDisplay();
+            alert('Rates saved!');
+        }
+
+        function resetRates() {
+            if(confirm('Reset all rates?')) {
+                taxRates = JSON.parse(JSON.stringify(DEFAULT_RATES));
+                saveRatesToLocal();
+                updateDisplay();
+                alert('Rates reset!');
+            }
+        }
+
+        function getRates() { return taxRates[currentCountry]; }
+        function getCurrency() { return getRates().currency; }
+        function updateCounter() { document.getElementById('calcCount').innerHTML = ++calculationCount; }
+
+        function showResult(id, message) {
+            let el = document.getElementById(id);
+            if(el) { el.innerHTML = message; el.style.display = 'block'; updateCounter(); }
+        }
+
+        function updateCountdown() {
+            let today = new Date();
+            let deadline = new Date(today.getFullYear(), today.getMonth(), 20);
+            if(today.getDate() > 20) deadline = new Date(today.getFullYear(), today.getMonth() + 1, 20);
+            let diff = Math.ceil((deadline - today) / (1000*60*60*24));
+            document.getElementById('countdown').innerHTML = diff <= 3 ? `⚠️ ${diff} days` : `${diff} days`;
+        }
+
+        function updateTip() {
+            let tips = taxTips[currentCountry] || taxTips.kenya;
+            document.getElementById('taxTip').innerHTML = `💡 ${tips[tipIndex % tips.length]}`;
+        }
+        function nextTip() { tipIndex++; updateTip(); }
+
+        function generateQR() {
+            let amt = document.getElementById('qrAmount').value;
+            if(!amt) { alert('Enter amount'); return; }
+            let r = getRates();
+            document.getElementById('qrDisplay').innerHTML = `📱💳<br><small>${r.currency} ${amt}</small>`;
+            alert(`QR: Pay ${r.currency} ${amt}`);
+        }
+
+        function convertCurrency() {
+            let amt = parseFloat(document.getElementById('convertAmount').value);
+            let from = document.getElementById('fromCurrency').value;
+            let to = document.getElementById('toCurrency').value;
+            if(!amt) { alert('Enter amount'); return; }
+            const rates = { USD:1, KES:130, UGX:3700, TZS:2600 };
+            let usd = amt / rates[from];
+            let result = usd * rates[to];
+            document.getElementById('convertResult').innerHTML = `${amt} ${from} = ${result.toFixed(2)} ${to}`;
+        }
+
+        function exportExcel() {
+            let r = getRates();
+            let data = [["East Africa Tax Report", new Date().toLocaleString()], ["Country", r.name], ["VAT", r.vatDisplay], ["Corporate Tax", r.corporateDisplay], ["Calculations", calculationCount]];
+            let blob = new Blob([data.map(row=>row.join(",")).join("\n")], {type:"text/csv"});
+            let a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `tax_report.csv`;
+            a.click();
+            alert("Downloaded!");
+        }
+
+        function startVoiceInput() {
+            if('webkitSpeechRecognition' in window) {
+                let r = new webkitSpeechRecognition();
+                r.lang = 'en-US';
+                r.onresult = function(e) {
+                    document.getElementById('aiQuestion').value = e.results[0][0].transcript;
+                    askAI();
+                };
+                r.start();
+            } else { alert("Voice not supported"); }
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            let btn = document.querySelector('.theme-toggle');
+            btn.innerHTML = document.body.classList.contains('dark-mode') ? '☀️ Light' : '🌙 Dark';
+        }
+
+        function toggleAdminPanel() {
+            let p = document.getElementById('adminPanel');
+            if(p.style.display === 'none' || p.style.display === '') {
+                renderAdminPanel();
+                p.style.display = 'block';
+            } else { p.style.display = 'none'; }
+        }
+
+        // CALCULATION FUNCTIONS
+        function calculateVAT() {
+            let amt = parseFloat(document.getElementById('vatAmount')?.value);
+            if(!amt) { alert('Enter amount'); return; }
+            let r = getRates();
+            let tax = amt * r.vat;
+            showResult('vatResult', `💰 Amount: ${r.currency} ${amt}<br>📦 VAT (${r.vatDisplay}): ${r.currency} ${tax.toFixed(2)}<br>✅ Total: ${r.currency} ${(amt+tax).toFixed(2)}`);
+        }
+
+        function calculateIncome() {
+            let amt = parseFloat(document.getElementById('incomeAmount')?.value);
+            if(!amt) { alert('Enter income'); return; }
+            let r = getRates();
+            let tax = amt * r.income;
+            showResult('incomeResult', `💰 Income: ${r.currency} ${amt}<br>📊 Tax (${r.incomeDisplay}): ${r.currency} ${tax.toFixed(2)}<br>✅ Net: ${r.currency} ${(amt-tax).toFixed(2)}`);
+        }
+
+        function calculateCorporate() {
+            let amt = parseFloat(document.getElementById('corpAmount')?.value);
+            if(!amt) { alert('Enter profit'); return; }
+            let r = getRates();
+            let tax = amt * r.corporate;
+            showResult('corpResult', `🏢 Profit: ${r.currency} ${amt}<br>📊 Tax (${r.corporateDisplay}): ${r.currency} ${tax.toFixed(2)}`);
+        }
+
+        function calculateFuel() {
+            let liters = parseFloat(document.getElementById('fuelLiters')?.value);
+            if(!liters) { alert('Enter liters'); return; }
+            let r = getRates();
+            let refund = liters * r.fuelTax;
+            showResult('fuelResult', `⛽ Liters: ${liters}<br>💰 Refund: ${r.currency} ${refund.toFixed(2)}`);
+        }
+
+        function calculateImport() {
+            let cif = parseFloat(document.getElementById('cifAmount')?.value);
+            if(!cif) { alert('Enter CIF'); return; }
+            let r = getRates();
+            let duty = cif * 0.25;
+            let vat = (cif + duty) * r.vat;
+            showResult('importResult', `🚢 CIF: ${r.currency} ${cif}<br>📦 Duty (25%): ${r.currency} ${duty.toFixed(2)}<br>📦 VAT (${r.vatDisplay}): ${r.currency} ${vat.toFixed(2)}<br>✅ Total: ${r.currency} ${(duty+vat).toFixed(2)}`);
+        }
+
+        function calculateEcomVAT() {
+            let sales = parseFloat(document.getElementById('ecomAmount')?.value);
+            if(!sales) { alert('Enter sales'); return; }
+            let r = getRates();
+            let vat = sales * r.vat;
+            showResult('ecomResult', `💻 Sales: ${r.currency} ${sales}<br>📦 VAT (${r.vatDisplay}): ${r.currency} ${vat.toFixed(2)}`);
+        }
+
+        function askAI() {
+            let q = document.getElementById('aiQuestion').value;
+            if(!q) { alert('Ask a question'); return; }
+            let r = getRates();
+            let answer = `🤖 ${r.name}: VAT ${r.vatDisplay}, Corp ${r.corporateDisplay}. File by 20th monthly. Penalty: 5% + 2%/month.`;
+            document.getElementById('aiAnswer').innerHTML = answer;
+            document.getElementById('aiAnswer').style.display = 'block';
+            updateCounter();
+        }
+
+        function showModule(module) {
+            let grid = document.getElementById('modulesGrid');
+            let r = getRates();
+            
+            document.querySelectorAll('.nav-bar a').forEach(a => a.classList.remove('active'));
+            if(event && event.target) event.target.classList.add('active');
+            
+            let modules = {
+                vat: `<div class="card"><div class="card-header"><h3>📦 VAT Calculator</h3></div><div class="card-body"><div class="input-group"><label>Amount (${r.currency})</label><input type="number" id="vatAmount" placeholder="Enter amount"></div><button onclick="calculateVAT()">Calculate VAT →</button><div id="vatResult" class="result"></div></div></div>`,
+                
+                income: `<div class="card"><div class="card-header"><h3>💰 Income Tax</h3></div><div class="card-body"><div class="input-group"><label>Annual Income (${r.currency})</label><input type="number" id="incomeAmount" placeholder="Enter income"></div><button onclick="calculateIncome()">Calculate Tax →</button><div id="incomeResult" class="result"></div></div></div>`,
+                
+                corporate: `<div class="card"><div class="card-header"><h3>🏢 Corporate Tax</h3></div><div class="card-body"><div class="input-group"><label>Profit (${r.currency})</label><input type="number" id="corpAmount" placeholder="Enter profit"></div><button onclick="calculateCorporate()">Calculate Tax →</button><div id="corpResult" class="result"></div></div></div>`,
+                
+                logistics: `<div class="card"><div class="card-header"><h3>🚛 Fuel Tax Refund</h3></div><div class="card-body"><div class="input-group"><label>Fuel Liters</label><input type="number" id="fuelLiters" placeholder="Enter liters"></div><button onclick="calculateFuel()">Calculate Refund →</button><div id="fuelResult" class="result"></div></div></div>`,
+                
+                shipping: `<div class="card"><div class="card-header"><h3>🚢 Import Duty</h3></div><div class="card-body"><div class="input-group"><label>CIF Value (${r.currency})</label><input type="number" id="cifAmount" placeholder="Enter CIF value"></div><button onclick="calculateImport()">Calculate Duty →</button><div id="importResult" class="result"></div></div></div>`,
+                
+                ecommerce: `<div class="card"><div class="card-header"><h3>💻 E-Commerce VAT</h3></div><div class="card-body"><div class="input-group"><label>Online Sales (${r.currency})</label><input type="number" id="ecomAmount" placeholder="Enter sales"></div><button onclick="calculateEcomVAT()">Calculate VAT →</button><div id="ecomResult" class="result"></div></div></div>`
+            };
+            
+            grid.innerHTML = modules[module] || modules.vat;
+        }
+
+        // EVENT LISTENERS
+        document.getElementById('countrySelect').addEventListener('change', function() {
+            currentCountry = this.value;
+            updateDisplay();
+            updateTip();
+            showModule('vat');
+        });
+
+        // INITIALIZE
+        loadRates();
+        updateDisplay();
+        updateCountdown();
+        updateTip();
+        setInterval(updateCountdown, 86400000);
+        showModule('vat');
+    </script>
+</body>
+</html>
